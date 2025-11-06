@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruits & Veggies Store</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #de83c0;
+    color: #333;
+  }
+
+  /* Navbar */
+  header {
+    background-color: #2d6a4f;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+  }
+  header h1 {
+    font-size: 29px;
+    font-weight: 600;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 20px;
+  }
+  .hero h2 {
+    font-size: 36px;
+    color: #1b4332;
+    position: relative;
+    display: inline-block;
+  }
+
+  /* ✨ Animation near title */
+  .hero h2::after {
+    content: '🍎';
+    position: absolute;
+    right: -45px;
+    top: 0;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px 50px;
+  }
+
+  .product {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .product:hover {
+    transform: scale(1.05);
+  }
+  .product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .product h3 {
+    margin: 10px 0;
+    color: #2d6a4f;
+  }
+
+  /* Product Detail Section */
+  #productDetail {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+  #productDetail img {
+    width: 250px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+  #backBtn {
+    background: #2d6a4f;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #1b4332;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fruits & Veggies Store</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#" id="productsLink">Products</a>
+    <a href="#">Queries</a>
+    <a href="#">Logout</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Fresh Fruits & Veggies</h2>
+  <p>Healthy, organic and hand-picked just for you!</p>
+</section>
+
+<section class="product-grid" id="productGrid">
+  <div class="product" onclick="showDetail('Apple', 'apple.jpg', 'Fresh red apples full of vitamins.')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg" alt="Apple">
+    <h3>Apple</h3>
+  </div>
+
+  <div class="product" onclick="showDetail('Mango', 'mango.jpg', 'Juicy tropical mangoes rich in flavor.')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg" alt="Mango">
+    <h3>Mango</h3>
+  </div>
+
+  <div class="product" onclick="showDetail('Cherry', 'cherry.jpg', 'Sweet cherries packed with antioxidants.')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Cherry_Stella444.jpg" alt="Cherry">
+    <h3>Cherry</h3>
+  </div>
+
+  <div class="product" onclick="showDetail('Strawberry', 'strawberry.jpg', 'Fresh strawberries perfect for desserts.')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg" alt="Strawberry">
+    <h3>Strawberry</h3>
+  </div>
+
+  
+  </div>
+</section>
+
+<!-- Product Detail -->
+<section id="productDetail">
+  <img id="detailImg" src="" alt="">
+  <h2 id="detailName"></h2>
+  <p id="detailDesc"></p>
+  <button id="backBtn" onclick="goBack()">← Back to Products</button>
+</section>
+
+<footer>
+  <p>📧 Email: contact@fruitsveggies.com | ☎️ Phone: +91 98765 43210</p>
+  <p>🏬 Address: 12 Green Street, Karaikkudi, Tamil Nadu, India</p>
+  <p>&copy; 2025 Fruits & Veggies Store. All rights reserved.</p>
+</footer>
+
+<script>
+function showDetail(name, image, desc) {
+  document.getElementById('productGrid').style.display = 'none';
+  document.getElementById('productDetail').style.display = 'block';
+  document.getElementById('detailName').innerText = name;
+  document.getElementById('detailImg').src = document.querySelector(`img[alt='${name}']`).src;
+  document.getElementById('detailDesc').innerText = desc;
+}
+function goBack() {
+  document.getElementById('productGrid').style.display = 'grid';
+  document.getElementById('productDetail').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
